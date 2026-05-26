@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gestor de Campañas AgroFlow - Walterciño</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=300;400;500;600;700;800&family=Playfair+Display:ital,wght=0,600;0,700;1,400&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-serif-vintage {
+      font-family: 'Playfair Display', serif;
+    }
+    /* Scrollbar estilizada */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #09090b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #27272a;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #10b981;
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-zinc-950">
+
+  <!-- Encabezado / Header Premium -->
+  <header class="bg-zinc-900/95 backdrop-blur-md text-white py-6 px-4 md:px-8 shadow-2xl border-b border-zinc-800 sticky top-0 z-40">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="bg-emerald-500/10 text-emerald-400 font-bold tracking-wider text-[10px] uppercase px-2.5 py-0.5 rounded-full border border-emerald-500/20">Studio Creativo Rural • V3.0 PRO</span>
+        </div>
+        <h1 class="text-3xl font-extrabold tracking-tight font-serif-vintage mt-1">AgroFlow <span class="text-emerald-400">Campaign Manager</span></h1>
+        <p class="text-zinc-400 text-xs mt-1">Plataforma No-Code de Automatización de Redes y Google Flow</p>
+      </div>
+      
+      <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto items-stretch sm:items-center">
+        <!-- Selector de Modelo -->
+        <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800 flex items-center gap-2">
+          <span class="text-xs font-semibold text-zinc-400">Modelo:</span>
+          <select id="modelSelector" class="bg-zinc-900 text-zinc-200 text-xs px-2.5 py-1 rounded-lg border border-zinc-700 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-bold cursor-pointer font-sans">
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recomendado)</option>
+            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Súper Estable)</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro (Máxima Calidad)</option>
+          </select>
+        </div>
+
+        <!-- API KEY con Autoguardado -->
+        <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800 flex items-center gap-2 flex-grow sm:flex-grow-0">
+          <span class="text-xs font-semibold text-zinc-400">API Key:</span>
+          <div class="relative w-full sm:w-60">
+            <input type="password" id="apiKeyInput" placeholder="Pega tu Gemini API Key..." class="bg-zinc-900 text-zinc-100 placeholder-zinc-500 text-xs px-3 py-1.5 rounded-lg border border-zinc-700 focus:outline-none focus:ring-2 focus:ring-emerald-500 w-full pr-8">
+            <span id="savedIndicator" class="absolute right-2.5 top-2 text-emerald-400 text-xs hidden" title="Guardado en el navegador">💾</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido Principal Dashboard -->
+  <main class="max-w-7xl w-full mx-auto px-4 md:px-8 py-8 flex-grow grid grid-cols-1 lg:grid-cols-12 gap-8">
+    
+    <!-- Columna Izquierda (4 Columnas de 12): Menú de Configuración Multitabs -->
+    <div class="lg:col-span-4 flex flex-col gap-6">
+      
+      <!-- Navegación de Pestañas del Panel de Configuración Simplificado a 2 Tabs -->
+      <div class="bg-zinc-900 p-1.5 rounded-xl border border-zinc-800 grid grid-cols-2 gap-1">
+        <button id="tabBtnChar" class="tab-btn bg-emerald-600 text-zinc-950 font-bold text-xs py-2 rounded-lg transition focus:outline-none">👤 Personaje</button>
+        <button id="tabBtnCamp" class="tab-btn hover:bg-zinc-800 text-zinc-400 hover:text-zinc-100 font-semibold text-xs py-2 rounded-lg transition focus:outline-none">⚙️ Campaña</button>
+      </div>
+
+      <!-- PANEL CONTENIDO 1: 👤 SECCIÓN DE PERSONAJES (No-Code Administrador) -->
+      <div id="panelChar" class="tab-panel bg-zinc-900 p-6 rounded-2xl shadow-xl border border-zinc-800 flex flex-col gap-5">
+        <div class="flex justify-between items-center border-b border-zinc-800 pb-2.5">
+          <h2 class="text-sm font-bold text-emerald-400 uppercase tracking-wider">👤 Perfiles de Personaje</h2>
+          <button id="newCharBtn" class="bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 font-bold text-[10px] uppercase px-2 py-1 rounded-lg transition focus:outline-none">➕ Nuevo</button>
+        </div>
+
+        <!-- Selector de Personaje Activo -->
+        <div>
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Seleccionar Personaje</label>
+          <div class="flex gap-2">
+            <select id="charSelector" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold cursor-pointer"></select>
+            <button id="deleteCharBtn" class="bg-red-950/20 hover:bg-red-950/50 text-red-400 border border-red-900/30 font-bold text-xs px-2.5 rounded-lg transition focus:outline-none" title="Eliminar este personaje">🗑️</button>
+          </div>
+        </div>
+
+        <!-- Formulario Editor de Personajes -->
+        <div class="bg-zinc-950/50 p-4 rounded-xl border border-zinc-850 flex flex-col gap-4">
+          <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-500 block -mb-1">Editor de Perfil Activo</span>
+          <div>
+            <span class="text-[9px] font-bold uppercase text-zinc-400 block mb-1">Nombre Visual</span>
+            <input type="text" id="charNameInput" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2.5 py-1.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <span class="text-[9px] font-bold uppercase text-zinc-400 block mb-1">Descripción de Rasgos Físicos (Para consistencia en Flow)</span>
+            <textarea id="charDescription" rows="4" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 placeholder-zinc-600 rounded-xl p-3 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none font-mono leading-relaxed"></textarea>
+          </div>
+          <div class="flex flex-col gap-2.5">
+            <span class="text-[9px] font-bold uppercase text-zinc-400 block -mb-1">Imágenes de Referencia (Enlaces de Flow)</span>
+            <input type="text" id="imgRef1" placeholder="URL Imagen de Referencia 1" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none font-mono font-sans">
+            <input type="text" id="imgRef2" placeholder="URL Imagen de Referencia 2 (Opcional)" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none font-mono font-sans">
+            <input type="text" id="imgRef3" placeholder="URL Imagen de Referencia 3 (Opcional)" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none font-mono font-sans">
+          </div>
+          <button id="saveCharBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-extrabold py-2 rounded-lg text-xs transition focus:outline-none">💾 Guardar Cambios del Personaje</button>
+        </div>
+      </div>
+
+      <!-- PANEL CONTENIDO 2: ⚙️ SECCIÓN DE CAMPAÑA (Fase 1 + Estilos Fotográficos) -->
+      <div id="panelCamp" class="tab-panel bg-zinc-900 p-6 rounded-2xl shadow-xl border border-zinc-800 flex flex-col gap-5 hidden">
+        <h2 class="text-sm font-bold text-emerald-400 border-b border-zinc-800 pb-2.5 flex items-center gap-2 uppercase tracking-wider">
+          <span>⚙️</span> Parámetros de la Campaña
+        </h2>
+
+        <!-- Cantidad de Mensajes -->
+        <div class="grid grid-cols-2 gap-3 items-center">
+          <label class="text-xs font-semibold text-zinc-300">Mensajes a Generar:</label>
+          <input type="number" id="msgCountInput" min="1" max="12" value="8" class="bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2.5 py-1.5 text-xs text-center font-bold focus:ring-1 focus:ring-emerald-500 focus:outline-none font-sans">
+        </div>
+
+        <!-- Biblioteca de Estilos Fotográficos -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Estilo Visual para Flow</label>
+          <select id="photoStyleSelector" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold cursor-pointer">
+            <option value="cinematic">Cinematic Documentary (Default de alta calidad)</option>
+            <option value="smartphone">Smartphone Photo (Estilo captura orgánica/aficionado)</option>
+            <option value="analog">Vintage 35mm Analog Film (Textura nostálgica campesina)</option>
+            <option value="watercolor">Cozy Watercolor Painting (Ilustración tradicional pintada a mano)</option>
+            <option value="oil">Luminous Oil Canvas Painting (Pintura al óleo sobre lienzo)</option>
+            <option value="macro">Agricultural Studio Close-up (Fotografía macro e iluminación de estudio)</option>
+          </select>
+        </div>
+
+        <!-- Temas Específicos -->
+        <div>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Temas o Enfoques a Repartir:</label>
+          <textarea id="topicsInput" rows="2" placeholder="Ej: Cuidado del agua, plagas del plátano, abono orgánico..." class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 placeholder-zinc-600 rounded-lg p-2.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none"></textarea>
+          <span class="text-[9px] text-zinc-500 block mt-1 leading-normal">Los temas se repartirán de forma equitativa e inteligente en tus mensajes.</span>
+        </div>
+
+        <!-- Selección de Enfoque / Temperatura Editorial -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Profundidad del Contenido</label>
+          <div class="flex flex-col gap-2">
+            <label class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex items-start gap-3 cursor-pointer hover:border-zinc-700 transition">
+              <input type="radio" name="enfoqueEditorial" value="consejo" checked class="mt-1 accent-emerald-500">
+              <div>
+                <span class="text-xs font-bold text-zinc-200 block">🟢 Tipo Consejo</span>
+                <span class="text-[10px] text-zinc-500 block leading-snug">Lenguaje muy sencillo, tradicional y con temáticas comunes del agro.</span>
+              </div>
+            </label>
+            <label class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex items-start gap-3 cursor-pointer hover:border-zinc-700 transition">
+              <input type="radio" name="enfoqueEditorial" value="tecnico" class="mt-1 accent-emerald-500">
+              <div>
+                <span class="text-xs font-bold text-zinc-200 block">🔬 Tipo Técnico</span>
+                <span class="text-[10px] text-zinc-500 block leading-snug">Lenguaje agrónomo especializado explicado de forma muy clara.</span>
+              </div>
+            </label>
+            <label class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex items-start gap-3 cursor-pointer hover:border-zinc-700 transition">
+              <input type="radio" name="enfoqueEditorial" value="tutorial" class="mt-1 accent-emerald-500">
+              <div>
+                <span class="text-xs font-bold text-zinc-200 block">📋 Tipo Tutorial</span>
+                <span class="text-[10px] text-zinc-500 block leading-snug">Estructura didáctica paso a paso (máx 4 pasos definidos).</span>
+              </div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Selección de Extensión de Facebook -->
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Extensión Copy de Facebook</label>
+          <div class="grid grid-cols-3 gap-2 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+            <label class="cursor-pointer text-center">
+              <input type="radio" name="fbLength" value="corto" class="sr-only peer">
+              <div class="peer-checked:bg-emerald-600 peer-checked:text-zinc-950 text-zinc-400 hover:text-zinc-200 text-xs py-2 rounded-lg font-bold transition">Corto</div>
+            </label>
+            <label class="cursor-pointer text-center">
+              <input type="radio" name="fbLength" value="medio" checked class="sr-only peer">
+              <div class="peer-checked:bg-emerald-600 peer-checked:text-zinc-950 text-zinc-400 hover:text-zinc-200 text-xs py-2 rounded-lg font-bold transition font-sans">Medio</div>
+            </label>
+            <label class="cursor-pointer text-center">
+              <input type="radio" name="fbLength" value="largo" class="sr-only peer">
+              <div class="peer-checked:bg-emerald-600 peer-checked:text-zinc-950 text-zinc-400 hover:text-zinc-200 text-xs py-2 rounded-lg font-bold transition">Largo</div>
+            </label>
+          </div>
+        </div>
+
+        <!-- Textos Fijos de Marca -->
+        <div class="border-t border-zinc-800 pt-4 flex flex-col gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Footer Fijo de Facebook:</label>
+            <input type="text" id="facebookFooterInput" placeholder="📻 Un consejo de la red de emisoras Voces Campesinas." class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-zinc-300 mb-1">Hashtags Fijos Adicionales:</label>
+            <input type="text" id="facebookHashtagsInput" placeholder="#VocesCampesinas #Agroecologia" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTÓN DE GENERACIÓN GLOBAL (Siempre Visible y al alcance) -->
+      <button id="generateBtn" class="w-full bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-extrabold py-3.5 px-4 rounded-xl shadow-lg transition duration-200 flex justify-center items-center gap-2 focus:outline-none font-sans text-sm">
+        <span id="btnIcon">✨</span> <span id="btnText">Generar Campaña con IA</span>
+      </button>
+
+    </div>
+
+    <!-- Columna Derecha (8 Columnas de 12): Resultados Dashboard -->
+    <div class="lg:col-span-8 flex flex-col gap-6">
+      
+      <!-- Mensaje de Bienvenida -->
+      <div id="welcomeMessage" class="bg-zinc-900 p-8 rounded-2xl shadow-xl border border-zinc-800 text-center flex flex-col items-center justify-center min-h-[400px]">
+        <div class="bg-emerald-500/10 text-emerald-400 p-4 rounded-full text-3xl mb-4 border border-emerald-500/20">📻</div>
+        <h3 class="text-xl font-bold text-zinc-100 font-serif-vintage mb-2">¡Todo Listo Para Empezar!</h3>
+        <p class="text-zinc-400 text-sm max-w-md mx-auto leading-relaxed mb-4">Usa el botón **Generar Campaña con IA** de la columna izquierda para redactar tus propuestas de inmediato. Luego descarga tu CSV para Notion de forma limpia.</p>
+        <span class="text-[11px] text-emerald-400 font-semibold bg-emerald-500/10 border border-emerald-500/15 px-3 py-1 rounded-full flex items-center gap-1.5">✓ Exportador con Tubería (|) y Biblioteca de Estilos de Foto Activos</span>
+      </div>
+
+      <!-- Pantalla de Carga -->
+      <div id="loadingState" class="hidden bg-zinc-900 p-8 rounded-2xl shadow-xl border border-zinc-800 text-center flex flex-col items-center justify-center min-h-[400px]">
+        <div class="w-12 h-12 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mb-4"></div>
+        <h3 class="text-lg font-bold text-zinc-100 mb-1">Escribiendo contenidos de tu personaje...</h3>
+        <p class="text-zinc-500 text-xs font-sans">Gemini está distribuyendo tus temas elegidos y aplicando tu biblioteca de estilos.</p>
+      </div>
+
+      <!-- Pantalla de Error -->
+      <div id="errorState" class="hidden bg-red-950/20 border border-red-900/50 p-6 rounded-2xl text-left">
+        <div class="flex items-center gap-2 mb-2 text-red-400 font-bold">
+          <span class="text-2xl">⚠️</span>
+          <h3 class="text-sm font-bold">Ha ocurrido un problema al llamar a la IA</h3>
+        </div>
+        <p id="errorText" class="text-xs text-red-400 bg-red-950/40 p-3 rounded-lg border border-red-900/30 font-mono mb-4 overflow-x-auto"></p>
+        <div class="bg-zinc-900/50 p-3.5 rounded-xl text-xs text-zinc-400 leading-relaxed">
+          <strong class="block mb-1 text-zinc-200">🔍 Diagnóstico y Solución:</strong>
+          <ul class="list-disc pl-4 space-y-1">
+            <li><strong>¿Error de Región/Location (FAILED_PRECONDITION)?</strong> Si tu proveedor local tiene restricciones de Google AI Studio, activa un servicio de VPN gratuito y vuelve a intentar.</li>
+            <li><strong>¿API Key Inválida (Error 400/403)?</strong> Asegúrate de copiar tu API Key de AI Studio por completo, sin espacios adicionales ni saltos.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Contenedor de la Campaña Generada -->
+      <div id="campaignContainer" class="hidden flex flex-col gap-6">
+        <div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4 bg-zinc-900 p-5 rounded-2xl border border-zinc-800 shadow-xl">
+          <div>
+            <h2 class="text-xl font-bold text-zinc-100 font-serif-vintage">Campañas de Contenido Generadas</h2>
+            <p id="campaignMetaText" class="text-xs text-emerald-400 font-sans">8 Propuestas estructuradas con temas, copys de Facebook y prompts de Flow</p>
+          </div>
+          
+          <!-- Botonera de Exportación Especializada -->
+          <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
+            <!-- Limpieza de Historial -->
+            <button id="clearHistoryBtn" class="bg-red-950/30 hover:bg-red-950/50 text-red-400 font-bold text-xs py-2.5 px-3 rounded-xl border border-red-900/50 transition duration-150 flex items-center gap-1.5 focus:outline-none" title="Limpiar historial guardado">
+              <span>🗑️</span> <span id="historyCountBadge">0</span>
+            </button>
+            
+            <!-- Descarga CSV únicamente de la Campaña Activa (Campaña por sesión) -->
+            <button id="exportActiveCsvBtn" class="bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-lg flex items-center gap-2 transition duration-150 focus:outline-none font-sans" title="Descarga únicamente las propuestas de la sesión activa actual en formato CSV con Pipe (|)">
+              <span>📥</span> Campaña Activa (CSV)
+            </button>
+
+            <!-- Descarga CSV del Registro Histórico completo acumulado -->
+            <button id="exportCsvBtn" class="bg-amber-600 hover:bg-amber-500 text-zinc-950 font-extrabold text-xs py-2.5 px-4 rounded-xl shadow-lg flex items-center gap-2 transition duration-150 focus:outline-none font-sans" title="Descarga todas las campañas acumuladas en el historial utilizando el separador Pipe (|)">
+              <span>📥</span> Registro Historial (CSV)
+            </button>
+          </div>
+        </div>
+        
+        <!-- Tarjetas de campaña -->
+        <div id="cardsList" class="flex flex-col gap-6">
+          <!-- Las tarjetas dinámicas se renderizan aquí -->
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Notificación flotante (Toast) -->
+  <div id="toast" class="fixed bottom-5 right-5 bg-zinc-900 text-zinc-100 text-xs py-3 px-5 rounded-xl shadow-2xl border border-zinc-800 transform translate-y-20 opacity-0 transition duration-300 flex items-center gap-2 z-50">
+    <span class="text-emerald-400">✔️</span> <span id="toastMsg">Copiado al portapapeles</span>
+  </div>
+
+  <!-- Lógica y Scripts de comportamiento -->
+  <script>
+    // Presets iniciales de personajes si no hay datos guardados en LocalStorage
+    const DEFAULT_PRESETS = {
+      evaristo: {
+        name: "Don Evaristo",
+        description: `Character: A 70-year-old Colombian farmer from the Cundiboyacense Plateau.
+Features: Distinctive rural features, large, weathered hands with visible veins, a sparse, graying beard, 1.60 meters tall, dark complexion, a kind and cheerful face, and a wise and serene expression.
+Clothing: A traditional Aguadas hat, a plaid shirt (earth tones), work pants, and well-fitting rubber boots. The shirt should be tucked into the pants.
+Style: Realistic, highly detailed, documentary style, cinematic lighting, shallow depth of field, 50mm lens effect.`,
+        img1: "https://labs.google/fx/tools/flow/shared/image/14289084-fa55-48e4-97bd-c9e4a3a336a0",
+        img2: "https://labs.google/fx/tools/flow/shared/image/e8d099c3-66aa-489c-bea4-554471f4df4f",
+        img3: ""
+      },
+      justina: {
+        name: "Mamá Justina",
+        description: `Character: A sweet 68-year-old Colombian grandmother from the mountains.
+Features: Kind smiling face, warm expressive eyes, silver hair tied in a neat traditional bun, short height, light tanned complexion.
+Clothing: Colorful traditional embroidered apron over a simple modest floral dress, small gold earrings.
+Style: Realistic, warm organic textures, documentary photography style, detailed wrinkles, cozy soft lighting.`,
+        img1: "",
+        img2: "",
+        img3: ""
+      },
+      camilo_jenny: {
+        name: "Camilo y Jenny",
+        description: `Character: Camilo and Jenny, young Colombian tech-farmers, 22 years old.
+Features: Energetic expressions, friendly smiles, proudly holding modern gadgets. Camilo has sun-kissed skin and Jenny has long dark braided hair.
+Clothing: Comfortable rural work shirts, comfortable pants, boots. Camilo wears a modern baseball cap; Jenny wears a simple woven straw hat.
+Style: Crisp documentary style, vibrant natural colors, shallow depth of field.`,
+        img1: "",
+        img2: "",
+        img3: ""
+      },
+      ernesto_juli: {
+        name: "Ernesto y Juli",
+        description: `Character: Ernesto and Juli, conscious urban-rural couple, 32 years old.
+Features: Intellectually curious and friendly, modern city-dwellers who appreciate rural life. Ernesto has stubble beard; Juli has a cheerful warm expression.
+Clothing: Cozy modern clothing with subtle traditional Colombian accents (like a small ruana fabric detail).
+Style: Contemporary realistic cinematic style, soft indoor ambient light, realistic detailed textures.`,
+        img1: "",
+        img2: "",
+        img3: ""
+      }
+    };
+
+    // Biblioteca de Estilos Fotográficos (Fase 1)
+    const PHOTO_STYLES = {
+      cinematic: "Style: Realistic, highly detailed, cinematic lighting, shallow depth of field, 50mm lens effect, professional composition, 2K.",
+      smartphone: "Style: Raw, unedited smartphone photo taken by an amateur, slight motion blur, casual lighting, realistic organic skin textures, real-world farm context.",
+      analog: "Style: Vintage 35mm analog film photograph, warm classic color grading, subtle film grain, nostalgic feel, realistic shadows, authentic farm atmosphere.",
+      watercolor: "Style: Cozy warm watercolor painting, soft hand-drawn illustrations, pastel color tones, traditional artistic sketch feel, beautiful rural concept art.",
+      oil: "Style: Luminous oil canvas painting, rich impasto brush strokes, classical fine art style, dramatic chiaroscuro lighting, textured canvas representation.",
+      macro: "Style: Professional agricultural macro studio photography, high-end close-up, sharp focus on details, pristine studio lighting, shallow depth of field."
+    };
+
+    // Referencias de UI
+    const apiKeyInput = document.getElementById('apiKeyInput');
+    const savedIndicator = document.getElementById('savedIndicator');
+    const modelSelector = document.getElementById('modelSelector');
+    const charSelector = document.getElementById('charSelector');
+    const charNameInput = document.getElementById('charNameInput');
+    const charDescription = document.getElementById('charDescription');
+    const msgCountInput = document.getElementById('msgCountInput');
+    const photoStyleSelector = document.getElementById('photoStyleSelector');
+    const topicsInput = document.getElementById('topicsInput');
+    const facebookFooterInput = document.getElementById('facebookFooterInput');
+    const facebookHashtagsInput = document.getElementById('facebookHashtagsInput');
+    const imgRef1 = document.getElementById('imgRef1');
+    const imgRef2 = document.getElementById('imgRef2');
+    const imgRef3 = document.getElementById('imgRef3');
+    const generateBtn = document.getElementById('generateBtn');
+    const exportCsvBtn = document.getElementById('exportCsvBtn');
+    const exportActiveCsvBtn = document.getElementById('exportActiveCsvBtn');
+    const clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    const historyCountBadge = document.getElementById('historyCountBadge');
+
+    // Botones de Nueva Pestaña No-Code
+    const newCharBtn = document.getElementById('newCharBtn');
+    const saveCharBtn = document.getElementById('saveCharBtn');
+    const deleteCharBtn = document.getElementById('deleteCharBtn');
+
+    // Botones de Navegación de Tabs
+    const tabBtnChar = document.getElementById('tabBtnChar');
+    const tabBtnCamp = document.getElementById('tabBtnCamp');
+
+    const panelChar = document.getElementById('panelChar');
+    const panelCamp = document.getElementById('panelCamp');
+
+    const welcomeMessage = document.getElementById('welcomeMessage');
+    const loadingState = document.getElementById('loadingState');
+    const errorState = document.getElementById('errorState');
+    const errorText = document.getElementById('errorText');
+    const campaignContainer = document.getElementById('campaignContainer');
+    const campaignMetaText = document.getElementById('campaignMetaText');
+    const cardsList = document.getElementById('cardsList');
+    const toast = document.getElementById('toast');
+    const toastMsg = document.getElementById('toastMsg');
+
+    // Estado local
+    let currentCampaignData = null;
+    let confirmDeleteState = false;
+    let presetsDatabase = {};
+
+    // --- MANEJO DE NAVEGACIÓN MULTITABS (2 Tabs) ---
+    function switchTab(activeBtn, targetPanel) {
+      document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.remove('bg-emerald-600', 'text-zinc-950', 'font-bold');
+        btn.classList.add('hover:bg-zinc-800', 'text-zinc-400', 'hover:text-zinc-100', 'font-semibold');
+      });
+      activeBtn.classList.add('bg-emerald-600', 'text-zinc-950', 'font-bold');
+      activeBtn.classList.remove('hover:bg-zinc-800', 'text-zinc-400', 'hover:text-zinc-100', 'font-semibold');
+
+      [panelChar, panelCamp].forEach(panel => panel.classList.add('hidden'));
+      targetPanel.classList.remove('hidden');
+    }
+
+    tabBtnChar.addEventListener('click', () => switchTab(tabBtnChar, panelChar));
+    tabBtnCamp.addEventListener('click', () => switchTab(tabBtnCamp, panelCamp));
+
+    // --- CARGA DE PERSONAJES DESDE LOCALSTORAGE ---
+    function initializePresets() {
+      const storedPresets = localStorage.getItem('agroflow_characters_db');
+      if (storedPresets) {
+        presetsDatabase = JSON.parse(storedPresets);
+      } else {
+        presetsDatabase = { ...DEFAULT_PRESETS };
+        localStorage.setItem('agroflow_characters_db', JSON.stringify(presetsDatabase));
+      }
+      renderCharacterDropdown();
+    }
+
+    function renderCharacterDropdown() {
+      const currentSelected = charSelector.value || Object.keys(presetsDatabase)[0];
+      charSelector.innerHTML = '';
+      Object.keys(presetsDatabase).forEach(key => {
+        const option = document.createElement('option');
+        option.value = key;
+        option.innerText = presetsDatabase[key].name;
+        charSelector.appendChild(option);
+      });
+      charSelector.value = currentSelected;
+      loadSelectedCharacterData();
+    }
+
+    function loadSelectedCharacterData() {
+      const key = charSelector.value;
+      if (key && presetsDatabase[key]) {
+        charNameInput.value = presetsDatabase[key].name;
+        charDescription.value = presetsDatabase[key].description;
+        imgRef1.value = presetsDatabase[key].img1;
+        imgRef2.value = presetsDatabase[key].img2;
+        imgRef3.value = presetsDatabase[key].img3;
+      }
+    }
+
+    charSelector.addEventListener('change', loadSelectedCharacterData);
+
+    // Guardar cambios o crear personaje
+    saveCharBtn.addEventListener('click', () => {
+      const name = charNameInput.value.trim();
+      const desc = charDescription.value.trim();
+      const currentKey = charSelector.value;
+
+      if (!name) {
+        showToast("⚠️ Ponle un nombre al personaje");
+        charNameInput.focus();
+        return;
+      }
+
+      presetsDatabase[currentKey] = {
+        name: name,
+        description: desc,
+        img1: imgRef1.value.trim(),
+        img2: imgRef2.value.trim(),
+        img3: imgRef3.value.trim()
+      };
+
+      localStorage.setItem('agroflow_characters_db', JSON.stringify(presetsDatabase));
+      renderCharacterDropdown();
+      showToast(`👤 Perfil de ${name} guardado con éxito`);
+    });
+
+    // Botón de Nuevo Personaje
+    newCharBtn.addEventListener('click', () => {
+      const tempId = 'char_' + Date.now();
+      presetsDatabase[tempId] = {
+        name: "Nuevo Personaje",
+        description: "Character Description: ",
+        img1: "",
+        img2: "",
+        img3: ""
+      };
+      localStorage.setItem('agroflow_characters_db', JSON.stringify(presetsDatabase));
+      renderCharacterDropdown();
+      charSelector.value = tempId;
+      loadSelectedCharacterData();
+      charNameInput.focus();
+      showToast("👤 Crea el nuevo personaje en el editor");
+    });
+
+    // Botón de Borrar Personaje
+    deleteCharBtn.addEventListener('click', () => {
+      const currentKey = charSelector.value;
+      const keys = Object.keys(presetsDatabase);
+      
+      if (keys.length <= 1) {
+        showToast("⚠️ No puedes borrar el único personaje de la base de datos");
+        return;
+      }
+
+      const name = presetsDatabase[currentKey].name;
+      delete presetsDatabase[currentKey];
+      localStorage.setItem('agroflow_characters_db', JSON.stringify(presetsDatabase));
+      
+      charSelector.value = Object.keys(presetsDatabase)[0];
+      renderCharacterDropdown();
+      showToast(`🗑️ Personaje ${name} eliminado`);
+    });
+
+
+    // --- LOGICA DE AUTOGUARDADO EN EL NAVEGADOR ---
+    window.addEventListener('DOMContentLoaded', () => {
+      initializePresets();
+
+      const savedKey = localStorage.getItem('agroflow_apikey') || '';
+      if (savedKey) {
+        apiKeyInput.value = savedKey;
+        savedIndicator.classList.remove('hidden');
+      }
+
+      const savedFooter = localStorage.getItem('agroflow_fbfooter') || '';
+      if (savedFooter) {
+        facebookFooterInput.value = savedFooter;
+      }
+
+      const savedHashtags = localStorage.getItem('agroflow_fbhashtags') || '';
+      if (savedHashtags) {
+        facebookHashtagsInput.value = savedHashtags;
+      }
+
+      const savedPhotoStyle = localStorage.getItem('agroflow_photostyle') || 'cinematic';
+      photoStyleSelector.value = savedPhotoStyle;
+
+      const savedLength = localStorage.getItem('agroflow_fblength') || 'medio';
+      const radioToSelect = document.querySelector(`input[name="fbLength"][value="${savedLength}"]`);
+      if (radioToSelect) radioToSelect.checked = true;
+
+      updateHistoryCounter();
+    });
+
+    // Guardar inputs al instante
+    apiKeyInput.addEventListener('input', (e) => {
+      const value = e.target.value.trim().replace(/\s/g, '');
+      if (value) {
+        localStorage.setItem('agroflow_apikey', value);
+        savedIndicator.classList.remove('hidden');
+      } else {
+        localStorage.removeItem('agroflow_apikey');
+        savedIndicator.classList.add('hidden');
+      }
+    });
+
+    facebookFooterInput.addEventListener('input', (e) => {
+      localStorage.setItem('agroflow_fbfooter', e.target.value);
+    });
+
+    facebookHashtagsInput.addEventListener('input', (e) => {
+      localStorage.setItem('agroflow_fbhashtags', e.target.value.trim());
+    });
+
+    photoStyleSelector.addEventListener('change', (e) => {
+      localStorage.setItem('agroflow_photostyle', e.target.value);
+    });
+
+    document.querySelectorAll('input[name="fbLength"]').forEach(radio => {
+      radio.addEventListener('change', (e) => {
+        localStorage.setItem('agroflow_fblength', e.target.value);
+      });
+    });
+
+
+    // --- NOTIFICACIONES Y COPIADO AL PORTAPAPELES ---
+    function showToast(message) {
+      toastMsg.innerText = message;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.remove('translate-y-0', 'opacity-100');
+        toast.classList.add('translate-y-20', 'opacity-0');
+      }, 2500);
+    }
+
+    function copyToClipboard(text, msg = "Copiado al portapapeles") {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.top = '0';
+      textArea.style.left = '-9999px';
+      textArea.style.width = '2em';
+      textArea.style.height = '2em';
+      textArea.style.padding = '0';
+      textArea.style.border = 'none';
+      textArea.style.outline = 'none';
+      textArea.style.boxShadow = 'none';
+      textArea.style.background = 'transparent';
+      
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        const successful = document.execCommand('copy');
+        if (successful) showToast(msg);
+        else showToast("⚠️ No se pudo copiar");
+      } catch (err) {
+        showToast("⚠️ Error al acceder al portapapeles");
+      }
+      document.body.removeChild(textArea);
+    }
+
+
+    // --- LLAMADA A LA API DE GEMINI CON RETRY ---
+    async function fetchGeminiWithRetry(apiKey, payload, selectedModel) {
+      const modelsToTry = [selectedModel, 'gemini-2.5-flash', 'gemini-1.5-flash'];
+      const uniqueModels = [...new Set(modelsToTry)];
+      let lastError = null;
+      const apiVersions = ['v1', 'v1beta'];
+
+      for (const model of uniqueModels) {
+        for (const apiVersion of apiVersions) {
+          let delay = 1000;
+          for (let attempt = 0; attempt < 2; attempt++) {
+            try {
+              const url = `https://generativelanguage.googleapis.com/${apiVersion}/models/${model}:generateContent?key=${apiKey}`;
+              const response = await fetch(url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+              });
+
+              if (response.ok) return await response.json();
+              
+              const errBody = await response.text();
+              if (response.status === 404) throw new Error(`404_NOT_FOUND`);
+
+              if (response.status === 429 || response.status >= 500) {
+                await new Promise(resolve => setTimeout(resolve, delay));
+                delay *= 2;
+                continue;
+              }
+              throw new Error(`API ${response.status}: ${errBody}`);
+            } catch (error) {
+              lastError = error;
+              if (error.message && error.message.includes("404_NOT_FOUND")) break;
+              await new Promise(resolve => setTimeout(resolve, 500));
+            }
+          }
+        }
+      }
+      throw lastError || new Error("Error crítico de comunicación.");
+    }
+
+
+    // --- GENERACIÓN PRINCIPAL DE LA CAMPAÑA ---
+    generateBtn.addEventListener('click', async () => {
+      const apiKey = apiKeyInput.value.trim().replace(/\s/g, '');
+      const characterName = charNameInput.value.trim();
+      const characterDesc = charDescription.value.trim();
+      const chosenModel = modelSelector.value;
+      const numMessages = parseInt(msgCountInput.value) || 8;
+      const specificTopics = topicsInput.value.trim();
+      const chosenPhotoStyle = photoStyleSelector.value;
+      
+      const selectedEnfoque = document.querySelector('input[name="enfoqueEditorial"]:checked').value;
+      const selectedLength = document.querySelector('input[name="fbLength"]:checked').value;
+
+      if (!apiKey) {
+        showToast("⚠️ Introduce tu API Key de AI Studio");
+        apiKeyInput.focus();
+        return;
+      }
+
+      if (!characterName || !characterDesc) {
+        showToast("⚠️ Asegúrate de configurar la sección del personaje.");
+        return;
+      }
+
+      welcomeMessage.classList.add('hidden');
+      campaignContainer.classList.add('hidden');
+      errorState.classList.add('hidden');
+      loadingState.classList.remove('hidden');
+      generateBtn.disabled = true;
+      btnText.innerText = "Pensando consejos...";
+      btnIcon.innerText = "⏳";
+
+      const systemPrompt = `Eres un estratega de contenidos digitales y experto en agroecología, radio comunitaria y tradiciones latinoamericanas. Tu misión es redactar piezas de contenido perfectas para redes sociales. El formato de salida debe ser JSON estricto cumpliendo el esquema solicitado.`;
+
+      let topicsClause = "";
+      if (specificTopics) {
+        topicsClause = `El usuario ha establecido los siguientes temas o enfoques: "${specificTopics}". 
+Debes distribuir estos temas de manera equitativa e inteligente entre las ${numMessages} propuestas a generar. 
+Cada propuesta abordará un tema o aspecto específico derivado de esa lista. Debes documentar claramente el tema del que trata esta propuesta específica en la propiedad "tema" (ej. "Manejo Integrado de Plagas", "Cuidado del Agua", "Abono Orgánico").`;
+      } else {
+        topicsClause = `Debes autogenerar de forma variada enfoques de la vida del campo acordes a la personalidad del personaje y documentar el tema específico en la propiedad "tema" (ej. "Cosecha Silvestre", "Sabiduría de la Luna", "Remedios para Animales").`;
+      }
+
+      let depthInstructions = "";
+      if (selectedEnfoque === "consejo") {
+        depthInstructions = `El estilo de redacción de toda la campaña debe ser obligatoriamente 'TIPO CONSEJO'. 
+- El lenguaje debe ser sumamente sencillo, amigable, cálido, utilizando el vocabulario cotidiano, folclórico y tradicional del campesino. 
+- La temática debe ser sumamente común, cotidiana de la vida en el campo y de muy fácil asimilación.`;
+      } else if (selectedEnfoque === "tecnico") {
+        depthInstructions = `El estilo de redacción de toda la campaña debe ser obligatoriamente 'TIPO TÉCNICO'. 
+- El lenguaje debe ser muy claro pero incorporar terminología especializada de agronomía o zootecnia de manera comprensible y didáctica. 
+- Las temáticas deben ser más avanzadas y de valor especializado.`;
+      } else if (selectedEnfoque === "tutorial") {
+        depthInstructions = `El estilo de redacción de toda la campaña debe ser obligatoriamente 'TIPO TUTORIAL'. 
+- La estructura del consejo ("mensaje") debe esbozar un proceso o instructivo de máximo 4 pasos sencillos y muy ordenados usando números (ej: 1. Paso... 2. Paso... 3. Paso... 4. Paso...).
+- El lenguaje debe ser directo, práctico, explicativo y con vocabulario muy dinámico que motive a la inmediata ejecución de la tarea agrícola.`;
+      }
+
+      let lengthText = "";
+      if (selectedLength === "corto") {
+        lengthText = `La extensión del campo "copy_facebook" debe ser obligatoriamente CORTA (entre 100 y 150 caracteres). Ve directo al grano con un tono amigable, ágil y de alto impacto.`;
+      } else if (selectedLength === "medio") {
+        lengthText = `La extensión del campo "copy_facebook" debe ser obligatoriamente MEDIA (entre 200 y 350 caracteres). Redáctalo con la calidez tradicional de un locutor de radio de pueblo.`;
+      } else if (selectedLength === "largo") {
+        lengthText = `La extensión del campo "copy_facebook" debe ser obligatoriamente LARGA (entre 400 y 600 caracteres). Desarrolla una narrativa rural más profunda.`;
+      }
+
+      const userQuery = `Basándote en el personaje actual y la descripción de su perfil, genera exactamente ${numMessages} propuestas de contenido únicas para flyers y redes sociales (Facebook).
+      
+${topicsClause}
+
+${depthInstructions}
+
+${lengthText}
+
+Personaje actual: ${characterName}
+Perfil de Referencia: ${characterDesc}
+
+Debes imitar a la perfección esta estructura y tono de redacción campesino auténtico:
+- titulo: "Como hacer la siembra optima del Platano"
+- subtitulo: "Obtenga una buena cosecha de Platanos con estos consejos."
+- mensaje: "Si siembras el plátano en menguante tu cosecha tendrá un buen desarrollo, un tamaño excepcional, no te olvides de fumigar en verano."
+
+Además de la estructura del flyer, debes generar obligatoriamente el campo "copy_facebook", el cual es el texto para el pie de foto de la publicación de Facebook según la extensión solicitada. 
+Debe incluir:
+1. Una introducción amigable con saludos típicos del campo.
+2. La explicación y sustento del consejo de manera cercana.
+3. Un llamado a la acción (CTA) invitándolos a sintonizar la emisora para más secretos de la tierra.
+4. Al final, incluye de 3 a 5 hashtags temáticos y relevantes autogenerados por la IA.
+
+Para cada una de las ${numMessages} propuestas debes proporcionar obligatoriamente estos 7 campos en español e inglés según corresponda:
+1. "tema": El nombre del tema de este post específico de forma clara y resumida (ej: "Control de Humedad", "Siembra Directa").
+2. "titulo": Un título corto y llamativo en español sobre el tema del consejo (máximo 50 caracteres).
+3. "subtitulo": Un subtítulo explicativo de valor en español que resuma el beneficio directo del consejo (máximo 85 caracteres).
+4. "mensaje": La frase corta/consejo tradicional en the voice of this character o tutorial de máximo 4 pasos (máximo 140 caracteres).
+5. "copy_facebook": El pie de foto detallado para Facebook en español (con emojis, llamado a la acción y hashtags autogenerados).
+6. "accion": Una acción física descriptiva en inglés (tercera persona) que represente al personaje realizando la actividad de forma de ilustración limpia.
+7. "entorno": El entorno o fondo de la ilustración en inglés adaptado al consejo (Ej: cinematic lighting, realistic style).
+
+Devuelve la información estructurada en JSON con este esquema exacto:
+{
+  "ideas": [
+    {
+      "tema": "Tema de la propuesta",
+      "titulo": "Título en español",
+      "subtitulo": "Subtítulo en español",
+      "mensaje": "Frase corta o pasos en español",
+      "copy_facebook": "Pie de foto para Facebook con emojis, llamado a la acción y hashtags autogenerados",
+      "accion": "Action in English",
+      "entorno": "Setting in English"
+    }
+  ]
+}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: { parts: [{ text: systemPrompt }] },
+        generationConfig: { 
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              ideas: {
+                type: "ARRAY",
+                items: {
+                  type: "OBJECT",
+                  properties: {
+                    tema: { type: "STRING" },
+                    titulo: { type: "STRING" },
+                    subtitulo: { type: "STRING" },
+                    mensaje: { type: "STRING" },
+                    copy_facebook: { type: "STRING" },
+                    accion: { type: "STRING" },
+                    entorno: { type: "STRING" }
+                  },
+                  required: ["tema", "titulo", "subtitulo", "mensaje", "copy_facebook", "accion", "entorno"]
+                }
+              }
+            }
+          }
+        }
+      };
+
+      try {
+        const result = await fetchGeminiWithRetry(apiKey, payload, chosenModel);
+        const textOutput = result.candidates?.[0]?.content?.parts?.[0]?.text;
+        
+        if (!textOutput) throw new Error("No se recibió respuesta válida del motor de IA.");
+
+        const rawCampaignData = JSON.parse(textOutput);
+        
+        const fixedFooter = facebookFooterInput.value.trim();
+        const fixedHashtags = facebookHashtagsInput.value.trim();
+
+        rawCampaignData.ideas = rawCampaignData.ideas.map(idea => {
+          let updatedCopy = idea.copy_facebook || "";
+          if (fixedFooter) updatedCopy += "\n\n" + fixedFooter;
+          if (fixedHashtags) updatedCopy += "\n" + fixedHashtags;
+          idea.copy_facebook = updatedCopy;
+          return idea;
+        });
+
+        currentCampaignData = rawCampaignData;
+        
+        acumularEnHistorial(currentCampaignData.ideas, characterName, characterDesc, selectedEnfoque, chosenPhotoStyle);
+
+        campaignMetaText.innerText = `${numMessages} Propuestas [Enfoque: ${selectedEnfoque.toUpperCase()} • Extensión: ${selectedLength.toUpperCase()}]`;
+        renderCampaignCards(currentCampaignData.ideas, characterName, characterDesc, chosenPhotoStyle);
+
+        loadingState.classList.add('hidden');
+        campaignContainer.classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        loadingState.classList.add('hidden');
+        errorState.classList.remove('hidden');
+        
+        let friendlyMessage = err.message || "Error desconocido en el llamado API.";
+        if (friendlyMessage.includes("User location") || friendlyMessage.includes("FAILED_PRECONDITION")) {
+          friendlyMessage = "⚠️ Tu ubicación física o la de tu red de internet no está soportada por Google AI Studio para esta API Key (FAILED_PRECONDITION). Por favor activa un VPN gratuito (conectado a Estados Unidos o España) e inténtalo de nuevo.";
+        }
+        errorText.innerText = friendlyMessage;
+      } finally {
+        generateBtn.disabled = false;
+        btnText.innerText = "Generar Campaña con IA";
+        btnIcon.innerText = "✨";
+      }
+    });
+
+    // Guardar en el Historial
+    function acumularEnHistorial(ideas, name, baseDesc, enfoque, styleKey) {
+      const url1 = imgRef1.value.trim();
+      const url2 = imgRef2.value.trim();
+      const url3 = imgRef3.value.trim();
+
+      const validImages = [];
+      if (url1) validImages.push(url1);
+      if (url2) validImages.push(url2);
+      if (url3) validImages.push(url3);
+
+      let prefijoImagen = "";
+      if (validImages.length === 1) prefijoImagen = `Using this character reference image ${validImages[0]} `;
+      else if (validImages.length > 1) prefijoImagen = `Using these character reference images ${validImages.join(", ")} `;
+
+      const styleDirective = PHOTO_STYLES[styleKey] || PHOTO_STYLES['cinematic'];
+
+      let historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
+
+      ideas.forEach((idea) => {
+        const actionText = idea.accion || idea.action || "";
+        const settingText = idea.entorno || idea.setting || idea.environment || "";
+        const titleText = idea.titulo || "";
+        const subtitleText = idea.subtitulo || "";
+        const messageText = idea.mensaje || "";
+        const copyFb = idea.copy_facebook || "";
+        const temaText = idea.tema || "";
+
+        const promptFlowUnico = `${prefijoImagen}based on character description: ${baseDesc}. Act as this character. The character is ${actionText}. Setting: ${settingText}. ${styleDirective}`;
+
+        historyList.push({
+          consecutivo: String(historyList.length + 1).padStart(4, '0'),
+          tema: temaText,
+          titulo: titleText,
+          subtitulo: subtitleText,
+          mensaje: messageText,
+          entrada_completa: copyFb,
+          prompt_flow: promptFlowUnico
+        });
+      });
+
+      localStorage.setItem('agroflow_campaign_history', JSON.stringify(historyList));
+      updateHistoryCounter();
+    }
+
+    function updateHistoryCounter() {
+      const historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
+      historyCountBadge.innerText = `${historyList.length} guardados`;
+    }
+
+    // --- MODO AGENTE: REGENERAR SOLO UNA TARJETA ---
+    async function ejecutarModoAgente(idx, card, instructions) {
+      const apiKey = apiKeyInput.value.trim().replace(/\s/g, '');
+      const chosenModel = modelSelector.value;
+      
+      if (!apiKey) {
+        showToast("⚠️ Introduce tu API Key");
+        return;
+      }
+
+      const inputAgent = card.querySelector('.agent-input');
+      const btnAgent = card.querySelector('.agent-submit-btn');
+      const loaderAgent = card.querySelector('.agent-loader');
+
+      inputAgent.disabled = true;
+      btnAgent.disabled = true;
+      loaderAgent.classList.remove('hidden');
+
+      const ideaActual = currentCampaignData.ideas[idx];
+
+      const agentPrompt = `Modifica la siguiente propuesta de contenido rural en base a estas instrucciones estrictas del usuario: "${instructions}".
+Propuesta actual:
+{
+  "tema": "${ideaActual.tema}",
+  "titulo": "${ideaActual.titulo}",
+  "subtitulo": "${ideaActual.subtitulo}",
+  "mensaje": "${ideaActual.mensaje}",
+  "copy_facebook": "${ideaActual.copy_facebook.replace(/\n/g, '\\n')}",
+  "accion": "${ideaActual.accion || ""}",
+  "entorno": "${ideaActual.entorno || ""}"
+}
+
+Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregida manteniendo las mismas claves:
+{
+  "tema": "Tema corregido si aplica",
+  "titulo": "Título corregido",
+  "subtitulo": "Subtítulo corregido",
+  "mensaje": "Mensaje corregido",
+  "copy_facebook": "Pie de foto corregido",
+  "accion": "Action in English",
+  "entorno": "Setting in English"
+}`;
+
+      const payload = {
+        contents: [{ parts: [{ text: agentPrompt }] }],
+        generationConfig: { 
+          responseMimeType: "application/json",
+          responseSchema: {
+            type: "OBJECT",
+            properties: {
+              tema: { type: "STRING" },
+              titulo: { type: "STRING" },
+              subtitulo: { type: "STRING" },
+              mensaje: { type: "STRING" },
+              copy_facebook: { type: "STRING" },
+              accion: { type: "STRING" },
+              entorno: { type: "STRING" }
+            },
+            required: ["tema", "titulo", "subtitulo", "mensaje", "copy_facebook", "accion", "entorno"]
+          }
+        }
+      };
+
+      try {
+        const result = await fetchGeminiWithRetry(apiKey, payload, chosenModel);
+        const textOutput = result.candidates?.[0]?.content?.parts?.[0]?.text;
+        
+        if (!textOutput) throw new Error("No se recibió respuesta válida del motor de IA.");
+
+        const correctedIdea = JSON.parse(textOutput);
+        
+        const fixedFooter = facebookFooterInput.value.trim();
+        const fixedHashtags = facebookHashtagsInput.value.trim();
+        let updatedCopy = correctedIdea.copy_facebook;
+        if (fixedFooter && !updatedCopy.includes(fixedFooter)) updatedCopy += "\n\n" + fixedFooter;
+        if (fixedHashtags && !updatedCopy.includes(fixedHashtags)) updatedCopy += "\n" + fixedHashtags;
+        correctedIdea.copy_facebook = updatedCopy;
+
+        currentCampaignData.ideas[idx] = correctedIdea;
+
+        const characterName = charNameInput.value.trim();
+        const characterDesc = charDescription.value.trim();
+        const chosenPhotoStyle = photoStyleSelector.value;
+        renderCampaignCards(currentCampaignData.ideas, characterName, characterDesc, chosenPhotoStyle);
+
+        showToast("🤖 Fila regenerada con éxito por el Modo Agente.");
+      } catch (err) {
+        console.error(err);
+        showToast("❌ Error al usar Modo Agente: " + err.message);
+      } finally {
+        inputAgent.disabled = false;
+        btnAgent.disabled = false;
+        loaderAgent.classList.add('hidden');
+      }
+    }
+
+
+    // --- RENDERIZADO DE CONTENIDOS EN TARJETAS ---
+    function renderCampaignCards(ideas, name, baseDesc, styleKey) {
+      cardsList.innerHTML = '';
+
+      const url1 = imgRef1.value.trim();
+      const url2 = imgRef2.value.trim();
+      const url3 = imgRef3.value.trim();
+
+      const validImages = [];
+      if (url1) validImages.push(url1);
+      if (url2) validImages.push(url2);
+      if (url3) validImages.push(url3);
+
+      let prefijoImagen = "";
+      if (validImages.length === 1) prefijoImagen = `Using this character reference image ${validImages[0]} `;
+      else if (validImages.length > 1) prefijoImagen = `Using these character reference images ${validImages.join(", ")} `;
+
+      const styleDirective = PHOTO_STYLES[styleKey] || PHOTO_STYLES['cinematic'];
+
+      ideas.forEach((idea, idx) => {
+        const actionText = idea.accion || idea.action || "";
+        const settingText = idea.entorno || idea.setting || idea.environment || "";
+        const titleText = idea.titulo || "";
+        const subtitleText = idea.subtitulo || "";
+        const messageText = idea.mensaje || "";
+        const temaText = idea.tema || "Tema Autogenerado";
+        
+        const basePrompt = `${prefijoImagen}based on character description: ${baseDesc}. Act as this character. The character is ${actionText}. Setting: ${settingText}. ${styleDirective}`;
+
+        const card = document.createElement('div');
+        card.className = "bg-zinc-900 p-6 rounded-2xl shadow-xl border border-zinc-850 grid grid-cols-1 md:grid-cols-2 gap-6 hover:border-emerald-500/30 transition duration-300";
+        
+        card.innerHTML = `
+          <!-- Columna de Textos y Copys -->
+          <div class="flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-4">
+              <div class="flex items-center flex-wrap gap-2">
+                <span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-500/10">Propuesta ${String(idx + 1).padStart(2, '0')}</span>
+                <span class="bg-amber-500/10 text-amber-400 text-xs font-bold px-2.5 py-0.5 rounded-full border border-amber-500/10">${temaText}</span>
+                <span class="text-xs text-zinc-500 font-semibold">${name}</span>
+                <span class="bg-blue-500/10 text-blue-400 text-[10px] font-bold px-2 py-0.5 rounded-full border border-blue-500/10 flex items-center gap-1">🎨 Ilustración Limpia</span>
+              </div>
+              
+              <div>
+                <span class="text-[10px] uppercase font-bold text-zinc-500 block tracking-wider mb-0.5">Flyer Título</span>
+                <h3 class="text-lg font-extrabold text-zinc-100 font-serif-vintage leading-tight">${titleText}</h3>
+              </div>
+
+              <div>
+                <span class="text-[10px] uppercase font-bold text-zinc-500 block tracking-wider mb-0.5">Flyer Subtítulo</span>
+                <p class="text-sm font-semibold text-zinc-300 leading-snug">${subtitleText}</p>
+              </div>
+
+              <div class="bg-amber-500/5 p-3 rounded-xl border border-amber-500/10">
+                <span class="text-[10px] uppercase font-bold text-amber-400 block tracking-wider mb-1">Frase del Personaje</span>
+                <p class="text-xs italic text-zinc-200 font-medium whitespace-pre-line">"${messageText}"</p>
+              </div>
+
+              <div>
+                <span class="text-[10px] uppercase font-bold text-zinc-500 block tracking-wider flex justify-between items-center mb-1">
+                  <span>Copy para Facebook</span>
+                  <button class="copy-fb-btn text-emerald-400 hover:text-emerald-300 font-bold lowercase text-[10px] flex items-center gap-1 focus:outline-none">📋 copiar</button>
+                </span>
+                <p class="text-xs text-zinc-400 bg-zinc-950 p-3 rounded-lg border border-zinc-800 whitespace-pre-line leading-relaxed">${idea.copy_facebook}</p>
+              </div>
+            </div>
+
+            <!-- Módulo Integrado de Modo Agente -->
+            <div class="mt-4 border-t border-zinc-800 pt-4 flex flex-col gap-2">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400 flex items-center gap-1.5">
+                <span>🤖</span> Modo Agente: Pulir esta propuesta
+              </span>
+              <div class="flex gap-2 relative">
+                <input type="text" class="agent-input bg-zinc-950 border border-zinc-850 rounded-lg px-3 py-1.5 text-xs text-zinc-300 placeholder-zinc-600 focus:outline-none focus:ring-1 focus:ring-emerald-500 flex-grow" placeholder="Ej: Haz el título más corto o cambia la pose...">
+                <button class="agent-submit-btn bg-emerald-600 hover:bg-emerald-500 text-zinc-950 font-bold text-xs px-4 py-1.5 rounded-lg transition focus:outline-none flex items-center justify-center min-w-[70px]">Aplicar</button>
+                
+                <div class="agent-loader absolute inset-0 bg-zinc-950/80 rounded-lg flex items-center justify-center gap-2 text-[10px] text-emerald-400 font-bold hidden">
+                  <div class="w-3.5 h-3.5 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin"></div>
+                  Corrigiendo...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Columna de Prompt Único para Google Flow -->
+          <div class="bg-zinc-950 p-5 rounded-2xl border border-zinc-850 flex flex-col justify-between gap-4 font-normal">
+            <div>
+              <span class="text-[10px] uppercase font-bold text-zinc-400 block tracking-wider mb-2 font-bold">Prompt de Imagen para Google Flow</span>
+              
+              <div class="bg-zinc-900 p-3 rounded-xl border border-zinc-800 text-[11px] text-zinc-400 mb-3 leading-relaxed">
+                <span class="text-blue-400 font-bold block mb-1">✨ Listo para maquetar en Notion</span>
+                Este prompt generará únicamente la ilustración artística del personaje en alta definición sin letras deformadas o raras. 
+              </div>
+
+              <div class="flex flex-col gap-1.5 border-t border-zinc-900 pt-3 font-sans">
+                <div class="text-[11px]"><strong class="text-zinc-500 font-bold">Pose de IA:</strong> <span class="text-zinc-300 font-mono">${actionText}</span></div>
+                <div class="text-[11px]"><strong class="text-zinc-500 font-bold">Fondo:</strong> <span class="text-zinc-300 font-mono">${settingText}</span></div>
+                <div class="text-[11px]"><strong class="text-zinc-500 font-bold">Estilo:</strong> <span class="text-zinc-400 font-mono text-[10px] block mt-0.5 bg-zinc-900 p-2 rounded border border-zinc-800">${styleDirective}</span></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-3 mt-4 border-t pt-4 border-zinc-900 text-zinc-100">
+              <span class="text-[10px] uppercase font-bold text-zinc-400 block tracking-wider font-bold">Copiar Prompt</span>
+              
+              <button class="copy-prompt-btn w-full bg-emerald-600 hover:bg-emerald-500 text-zinc-950 text-xs font-extrabold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-md focus:outline-none font-sans">
+                <span>🎨 Copiar Prompt para Google Flow</span>
+              </button>
+            </div>
+          </div>
+        `;
+
+        // Asignar los eventos de copiado
+        card.querySelector('.copy-fb-btn').addEventListener('click', () => {
+          copyToClipboard(idea.copy_facebook, '¡Copy de Facebook copiado con éxito!');
+        });
+        
+        card.querySelector('.copy-prompt-btn').addEventListener('click', () => {
+          copyToClipboard(basePrompt, '¡Prompt de Flow copiado con éxito!');
+        });
+
+        // Evento del Modo Agente
+        card.querySelector('.agent-submit-btn').addEventListener('click', () => {
+          const promptInput = card.querySelector('.agent-input');
+          const promptValue = promptInput.value.trim();
+          if (!promptValue) {
+            showToast("⚠️ Escribe primero qué cambio quieres hacer en esta fila");
+            promptInput.focus();
+            return;
+          }
+          ejecutarModoAgente(idx, card, promptValue);
+        });
+
+        cardsList.appendChild(card);
+      });
+    }
+
+
+    // --- BOTÓN DE EXPORTACIÓN EXCLUSIVO DE LA CAMPAÑA ACTIVA (SESIÓN ACTUAL) ---
+    exportActiveCsvBtn.addEventListener('click', () => {
+      if (!currentCampaignData || !currentCampaignData.ideas) {
+        showToast("⚠️ No hay ninguna campaña activa en esta sesión para exportar.");
+        return;
+      }
+
+      const ideas = currentCampaignData.ideas;
+      const characterDesc = charDescription.value.trim();
+      const styleDirective = PHOTO_STYLES[photoStyleSelector.value] || PHOTO_STYLES['cinematic'];
+
+      // Leer referencias de imagen activas
+      const url1 = imgRef1.value.trim();
+      const url2 = imgRef2.value.trim();
+      const url3 = imgRef3.value.trim();
+      const validImages = [];
+      if (url1) validImages.push(url1);
+      if (url2) validImages.push(url2);
+      if (url3) validImages.push(url3);
+
+      let prefijoImagen = "";
+      if (validImages.length === 1) {
+        prefijoImagen = `Using this character reference image ${validImages[0]} `;
+      } else if (validImages.length > 1) {
+        prefijoImagen = `Using these character reference images ${validImages.join(", ")} `;
+      }
+
+      const csvRows = [];
+      // Estructura de 7 columnas unificadas (A a G)
+      csvRows.push([
+        "Consecutivo",      // Col A
+        "Tema",             // Col B
+        "Titulo",           // Col C
+        "Subtítulo",        // Col D
+        "Mensaje",          // Col E
+        "Entrada Completa", // Col F
+        "Prompt Para Flow"  // Col G
+      ]);
+
+      ideas.forEach((row, idx) => {
+        const actionText = row.accion || row.action || "";
+        const settingText = row.entorno || row.setting || row.environment || "";
+        const promptUnificado = `${prefijoImagen}based on character description: ${characterDesc}. Act as this character. The character is ${actionText}. Setting: ${settingText}. ${styleDirective}`;
+
+        csvRows.push([
+          String(idx + 1).padStart(4, '0'),
+          row.tema || "Tema Autogenerado",
+          row.titulo || "",
+          row.subtitulo || "",
+          row.mensaje || "",
+          row.copy_facebook || "",
+          promptUnificado
+        ]);
+      });
+
+      downloadCSV(csvRows, "Campana_Sesion_Activa");
+    });
+
+
+    // --- FUNCIÓN DE EXPORTACIÓN HISTÓRICA COMPLETA ---
+    exportCsvBtn.addEventListener('click', () => {
+      const historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
+      if (historyList.length === 0) {
+        showToast("⚠️ No tienes ningún registro en el historial para exportar.");
+        return;
+      }
+
+      const csvRows = [];
+      csvRows.push([
+        "Consecutivo",      // Col A
+        "Tema",             // Col B
+        "Titulo",           // Col C
+        "Subtítulo",        // Col D
+        "Mensaje",          // Col E
+        "Entrada Completa", // Col F
+        "Prompt Para Flow"  // Col G
+      ]);
+
+      historyList.forEach((row, idx) => {
+        csvRows.push([
+          String(idx + 1).padStart(4, '0'),
+          row.tema || "Tema Autogenerado",
+          row.titulo || "",
+          row.subtitulo || "",
+          row.mensaje || "",
+          row.entrada_completa || "",
+          row.prompt_flow || ""
+        ]);
+      });
+
+      downloadCSV(csvRows, "Historial_Estructurado_AgroFlow");
+    });
+
+    // Limpieza de historial
+    clearHistoryBtn.addEventListener('click', () => {
+      const historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
+      if (historyList.length === 0) {
+        showToast("⚠️ El historial ya está vacío");
+        return;
+      }
+
+      if (!confirmDeleteState) {
+        confirmDeleteState = true;
+        clearHistoryBtn.classList.remove('bg-red-950/30', 'text-red-400', 'border-red-900/50');
+        clearHistoryBtn.classList.add('bg-red-700', 'text-zinc-950', 'border-red-800');
+        clearHistoryBtn.innerHTML = `<span>⚠️</span> <span class="font-extrabold">¿Seguro de vaciar?</span>`;
+        
+        setTimeout(() => {
+          cancelarBotonBorrado();
+        }, 5000);
+      } else {
+        localStorage.removeItem('agroflow_campaign_history');
+        cancelarBotonBorrado();
+        updateHistoryCounter();
+        showToast("🗑️ ¡Todo el historial ha sido borrado!");
+      }
+    });
+
+    function cancelarBotonBorrado() {
+      confirmDeleteState = false;
+      clearHistoryBtn.classList.add('bg-red-950/30', 'text-red-400', 'border-red-900/50');
+      clearHistoryBtn.classList.remove('bg-red-700', 'text-zinc-950', 'border-red-800');
+      const historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
+      clearHistoryBtn.innerHTML = `<span>🗑️</span> <span id="historyCountBadge">${historyList.length} guardados</span>`;
+    }
+
+    function downloadCSV(rowsArray, filenamePrefix) {
+      const csvContent = "\ufeff" + rowsArray.map(row => 
+        row.map(value => {
+          let escaped = String(value).replace(/"/g, '""');
+          if (escaped.includes('|') || escaped.includes('\n') || escaped.includes('"')) {
+            escaped = `"${escaped}"`;
+          }
+          return escaped;
+        }).join("|")
+      ).join("\r\n");
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.setAttribute("href", url);
+      link.setAttribute("download", `${filenamePrefix}_${new Date().toISOString().slice(0,10)}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      showToast("📥 CSV descargado con éxito");
+    }
+  </script>
+</body>
+</html>
