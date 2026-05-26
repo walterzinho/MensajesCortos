@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Gestor de Campañas AgroFlow - Walterciño</title>
+  <title>Gestor de Campañas AgroFlow - Walterciño PRO</title>
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts -->
@@ -35,23 +35,22 @@
 <body class="bg-zinc-950 text-zinc-100 min-h-screen flex flex-col selection:bg-emerald-500 selection:text-zinc-950">
 
   <!-- Encabezado / Header Premium -->
-  <header class="bg-zinc-900/95 backdrop-blur-md text-white py-6 px-4 md:px-8 shadow-2xl border-b border-zinc-800 sticky top-0 z-40">
+  <header class="bg-zinc-900/90 backdrop-blur-md text-white py-6 px-4 md:px-8 shadow-2xl border-b border-zinc-800 sticky top-0 z-40">
     <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-4">
       <div>
         <div class="flex items-center gap-2">
-          <span class="bg-emerald-500/10 text-emerald-400 font-bold tracking-wider text-[10px] uppercase px-2.5 py-0.5 rounded-full border border-emerald-500/20">Studio Creativo Rural • V3.0 PRO</span>
+          <span class="bg-emerald-500/10 text-emerald-400 font-bold tracking-wider text-[10px] uppercase px-2.5 py-0.5 rounded-full border border-emerald-500/20">Studio Creativo Rural • V3.1 PRO</span>
         </div>
         <h1 class="text-3xl font-extrabold tracking-tight font-serif-vintage mt-1">AgroFlow <span class="text-emerald-400">Campaign Manager</span></h1>
-        <p class="text-zinc-400 text-xs mt-1">Plataforma No-Code de Automatización de Redes y Google Flow</p>
+        <p class="text-zinc-400 text-xs mt-1">Herramienta de redacción y consistencia para Google Flow y Notion</p>
       </div>
       
       <div class="flex flex-col sm:flex-row gap-3 w-full lg:w-auto items-stretch sm:items-center">
-        <!-- Selector de Modelo -->
+        <!-- Selección de Modelo Actualizado para 2026 -->
         <div class="bg-zinc-950 p-2.5 rounded-xl border border-zinc-800 flex items-center gap-2">
           <span class="text-xs font-semibold text-zinc-400">Modelo:</span>
           <select id="modelSelector" class="bg-zinc-900 text-zinc-200 text-xs px-2.5 py-1 rounded-lg border border-zinc-700 focus:outline-none focus:ring-1 focus:ring-emerald-500 font-bold cursor-pointer font-sans">
             <option value="gemini-2.5-flash">Gemini 2.5 Flash (Recomendado)</option>
-            <option value="gemini-1.5-flash">Gemini 1.5 Flash (Súper Estable)</option>
             <option value="gemini-2.5-pro">Gemini 2.5 Pro (Máxima Calidad)</option>
           </select>
         </div>
@@ -91,7 +90,7 @@
         <div>
           <label class="block text-[10px] font-bold uppercase tracking-wider text-zinc-400 mb-1.5">Seleccionar Personaje</label>
           <div class="flex gap-2">
-            <select id="charSelector" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold cursor-pointer"></select>
+            <select id="charSelector" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold cursor-pointer font-sans"></select>
             <button id="deleteCharBtn" class="bg-red-950/20 hover:bg-red-950/50 text-red-400 border border-red-900/30 font-bold text-xs px-2.5 rounded-lg transition focus:outline-none" title="Eliminar este personaje">🗑️</button>
           </div>
         </div>
@@ -109,7 +108,7 @@
           </div>
           <div class="flex flex-col gap-2.5">
             <span class="text-[9px] font-bold uppercase text-zinc-400 block -mb-1">Imágenes de Referencia (Enlaces de Flow)</span>
-            <input type="text" id="imgRef1" placeholder="URL Imagen de Referencia 1" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none font-mono font-sans">
+            <input type="text" id="imgRef1" placeholder="URL Imagen de Referencia 1 (Frente o Plantilla)" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none font-mono font-sans">
             <input type="text" id="imgRef2" placeholder="URL Imagen de Referencia 2 (Opcional)" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none font-mono font-sans">
             <input type="text" id="imgRef3" placeholder="URL Imagen de Referencia 3 (Opcional)" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none font-mono font-sans">
           </div>
@@ -126,13 +125,13 @@
         <!-- Cantidad de Mensajes -->
         <div class="grid grid-cols-2 gap-3 items-center">
           <label class="text-xs font-semibold text-zinc-300">Mensajes a Generar:</label>
-          <input type="number" id="msgCountInput" min="1" max="12" value="8" class="bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2.5 py-1.5 text-xs text-center font-bold focus:ring-1 focus:ring-emerald-500 focus:outline-none font-sans">
+          <input type="number" id="msgCountInput" min="1" max="12" value="8" class="bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-lg px-2.5 py-1.5 text-xs text-center font-bold focus:ring-1 focus:ring-emerald-500 focus:outline-none">
         </div>
 
         <!-- Biblioteca de Estilos Fotográficos -->
         <div>
           <label class="block text-xs font-bold uppercase tracking-wider text-zinc-400 mb-2">Estilo Visual para Flow</label>
-          <select id="photoStyleSelector" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold cursor-pointer">
+          <select id="photoStyleSelector" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-100 rounded-xl px-3 py-2 text-xs focus:ring-2 focus:ring-emerald-500 focus:outline-none font-semibold cursor-pointer font-sans">
             <option value="cinematic">Cinematic Documentary (Default de alta calidad)</option>
             <option value="smartphone">Smartphone Photo (Estilo captura orgánica/aficionado)</option>
             <option value="analog">Vintage 35mm Analog Film (Textura nostálgica campesina)</option>
@@ -144,9 +143,9 @@
 
         <!-- Temas Específicos -->
         <div>
-          <label class="block text-xs font-semibold text-zinc-300 mb-1.5">Temas o Enfoques a Repartir:</label>
-          <textarea id="topicsInput" rows="2" placeholder="Ej: Cuidado del agua, plagas del plátano, abono orgánico..." class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 placeholder-zinc-600 rounded-lg p-2.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none"></textarea>
-          <span class="text-[9px] text-zinc-500 block mt-1 leading-normal">Los temas se repartirán de forma equitativa e inteligente en tus mensajes.</span>
+          <label class="block text-xs font-semibold text-zinc-300 mb-1.5 font-sans">Temas o Enfoques a Repartir:</label>
+          <textarea id="topicsInput" rows="2" placeholder="Ej: Cuidado del agua, plagas del plátano, abono orgánico..." class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 placeholder-zinc-600 rounded-lg p-2.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none font-sans"></textarea>
+          <span class="text-[9px] text-zinc-500 block mt-1 leading-normal font-sans">Los temas se repartirán de forma equitativa e inteligente en tus mensajes.</span>
         </div>
 
         <!-- Selección de Enfoque / Temperatura Editorial -->
@@ -157,21 +156,21 @@
               <input type="radio" name="enfoqueEditorial" value="consejo" checked class="mt-1 accent-emerald-500">
               <div>
                 <span class="text-xs font-bold text-zinc-200 block">🟢 Tipo Consejo</span>
-                <span class="text-[10px] text-zinc-500 block leading-snug">Lenguaje muy sencillo, tradicional y con temáticas comunes del agro.</span>
+                <span class="text-[10px] text-zinc-500 block leading-snug font-sans">Lenguaje muy sencillo, tradicional y con temáticas comunes del agro.</span>
               </div>
             </label>
             <label class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex items-start gap-3 cursor-pointer hover:border-zinc-700 transition">
               <input type="radio" name="enfoqueEditorial" value="tecnico" class="mt-1 accent-emerald-500">
               <div>
-                <span class="text-xs font-bold text-zinc-200 block">🔬 Tipo Técnico</span>
-                <span class="text-[10px] text-zinc-500 block leading-snug">Lenguaje agrónomo especializado explicado de forma muy clara.</span>
+                <span class="text-xs font-bold text-zinc-200 block font-sans">🔬 Tipo Técnico</span>
+                <span class="text-[10px] text-zinc-500 block leading-snug font-sans">Lenguaje agrónomo especializado explicado de forma muy clara.</span>
               </div>
             </label>
             <label class="bg-zinc-950 border border-zinc-800 rounded-xl p-3 flex items-start gap-3 cursor-pointer hover:border-zinc-700 transition">
               <input type="radio" name="enfoqueEditorial" value="tutorial" class="mt-1 accent-emerald-500">
               <div>
-                <span class="text-xs font-bold text-zinc-200 block">📋 Tipo Tutorial</span>
-                <span class="text-[10px] text-zinc-500 block leading-snug">Estructura didáctica paso a paso (máx 4 pasos definidos).</span>
+                <span class="text-xs font-bold text-zinc-200 block font-sans">📋 Tipo Tutorial</span>
+                <span class="text-[10px] text-zinc-500 block leading-snug font-sans">Estructura didáctica paso a paso (máx 4 pasos definidos).</span>
               </div>
             </label>
           </div>
@@ -191,7 +190,7 @@
             </label>
             <label class="cursor-pointer text-center">
               <input type="radio" name="fbLength" value="largo" class="sr-only peer">
-              <div class="peer-checked:bg-emerald-600 peer-checked:text-zinc-950 text-zinc-400 hover:text-zinc-200 text-xs py-2 rounded-lg font-bold transition">Largo</div>
+              <div class="peer-checked:bg-emerald-600 peer-checked:text-zinc-950 text-zinc-400 hover:text-zinc-200 text-xs py-2 rounded-lg font-bold transition font-sans">Largo</div>
             </label>
           </div>
         </div>
@@ -200,11 +199,11 @@
         <div class="border-t border-zinc-800 pt-4 flex flex-col gap-3">
           <div>
             <label class="block text-xs font-semibold text-zinc-300 mb-1">Footer Fijo de Facebook:</label>
-            <input type="text" id="facebookFooterInput" placeholder="📻 Un consejo de la red de emisoras Voces Campesinas." class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+            <input type="text" id="facebookFooterInput" placeholder="📻 Un consejo de la red de emisoras Voces Campesinas." class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none font-sans">
           </div>
           <div>
             <label class="block text-xs font-semibold text-zinc-300 mb-1">Hashtags Fijos Adicionales:</label>
-            <input type="text" id="facebookHashtagsInput" placeholder="#VocesCampesinas #Agroecologia" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none">
+            <input type="text" id="facebookHashtagsInput" placeholder="#VocesCampesinas #Agroecologia" class="w-full bg-zinc-950 border border-zinc-700 text-zinc-300 rounded-lg px-3 py-1.5 text-xs focus:ring-1 focus:ring-emerald-500 focus:outline-none font-sans">
           </div>
         </div>
       </div>
@@ -223,8 +222,8 @@
       <div id="welcomeMessage" class="bg-zinc-900 p-8 rounded-2xl shadow-xl border border-zinc-800 text-center flex flex-col items-center justify-center min-h-[400px]">
         <div class="bg-emerald-500/10 text-emerald-400 p-4 rounded-full text-3xl mb-4 border border-emerald-500/20">📻</div>
         <h3 class="text-xl font-bold text-zinc-100 font-serif-vintage mb-2">¡Todo Listo Para Empezar!</h3>
-        <p class="text-zinc-400 text-sm max-w-md mx-auto leading-relaxed mb-4">Usa el botón **Generar Campaña con IA** de la columna izquierda para redactar tus propuestas de inmediato. Luego descarga tu CSV para Notion de forma limpia.</p>
-        <span class="text-[11px] text-emerald-400 font-semibold bg-emerald-500/10 border border-emerald-500/15 px-3 py-1 rounded-full flex items-center gap-1.5">✓ Exportador con Tubería (|) y Biblioteca de Estilos de Foto Activos</span>
+        <p class="text-zinc-400 text-sm max-w-md mx-auto leading-relaxed mb-4">Tus prompts de Flow generarán **ilustraciones limpias** (sin textos alucinados). Luego, descarga tu CSV estructurado con Pipe (<code class="bg-zinc-800 text-emerald-400 px-1 rounded">|</code>) e impórtalo en **Notion** para tu parrilla.</p>
+        <span class="text-[11px] text-emerald-400 font-semibold bg-emerald-500/10 border border-emerald-500/15 px-3 py-1 rounded-full flex items-center gap-1.5">✓ Exportador unificado con Pipe (|) y Biblioteca de Estilos Activos</span>
       </div>
 
       <!-- Pantalla de Carga -->
@@ -255,14 +254,14 @@
         <div class="flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4 bg-zinc-900 p-5 rounded-2xl border border-zinc-800 shadow-xl">
           <div>
             <h2 class="text-xl font-bold text-zinc-100 font-serif-vintage">Campañas de Contenido Generadas</h2>
-            <p id="campaignMetaText" class="text-xs text-emerald-400 font-sans">8 Propuestas estructuradas con temas, copys de Facebook y prompts de Flow</p>
+            <p id="campaignMetaText" class="text-xs text-emerald-400 font-sans">8 Propuestas estructuradas con textos, hashtags y prompts</p>
           </div>
           
           <!-- Botonera de Exportación Especializada -->
           <div class="flex flex-wrap items-center gap-2 w-full xl:w-auto">
             <!-- Limpieza de Historial -->
             <button id="clearHistoryBtn" class="bg-red-950/30 hover:bg-red-950/50 text-red-400 font-bold text-xs py-2.5 px-3 rounded-xl border border-red-900/50 transition duration-150 flex items-center gap-1.5 focus:outline-none" title="Limpiar historial guardado">
-              <span>🗑️</span> <span id="historyCountBadge">0</span>
+              <span>🗑️</span> <span id="historyCountBadge" class="font-sans">0</span>
             </button>
             
             <!-- Descarga CSV únicamente de la Campaña Activa (Campaña por sesión) -->
@@ -287,13 +286,12 @@
   </main>
 
   <!-- Notificación flotante (Toast) -->
-  <div id="toast" class="fixed bottom-5 right-5 bg-zinc-900 text-zinc-100 text-xs py-3 px-5 rounded-xl shadow-2xl border border-zinc-800 transform translate-y-20 opacity-0 transition duration-300 flex items-center gap-2 z-50">
+  <div id="toast" class="fixed bottom-5 right-5 bg-zinc-900 text-zinc-100 text-xs py-3 px-5 rounded-xl shadow-2xl border border-zinc-800 transform translate-y-20 opacity-0 transition duration-300 flex items-center gap-2 z-50 y-shadow">
     <span class="text-emerald-400">✔️</span> <span id="toastMsg">Copiado al portapapeles</span>
   </div>
 
   <!-- Lógica y Scripts de comportamiento -->
   <script>
-    // Presets iniciales de personajes si no hay datos guardados en LocalStorage
     const DEFAULT_PRESETS = {
       evaristo: {
         name: "Don Evaristo",
@@ -337,7 +335,6 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
       }
     };
 
-    // Biblioteca de Estilos Fotográficos (Fase 1)
     const PHOTO_STYLES = {
       cinematic: "Style: Realistic, highly detailed, cinematic lighting, shallow depth of field, 50mm lens effect, professional composition, 2K.",
       smartphone: "Style: Raw, unedited smartphone photo taken by an amateur, slight motion blur, casual lighting, realistic organic skin textures, real-world farm context.",
@@ -363,11 +360,13 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
     const imgRef2 = document.getElementById('imgRef2');
     const imgRef3 = document.getElementById('imgRef3');
     const generateBtn = document.getElementById('generateBtn');
+    const btnText = document.getElementById('btnText');
+    const btnIcon = document.getElementById('btnIcon');
     const exportCsvBtn = document.getElementById('exportCsvBtn');
     const exportActiveCsvBtn = document.getElementById('exportActiveCsvBtn');
     const clearHistoryBtn = document.getElementById('clearHistoryBtn');
     const historyCountBadge = document.getElementById('historyCountBadge');
-
+    
     // Botones de Nueva Pestaña No-Code
     const newCharBtn = document.getElementById('newCharBtn');
     const saveCharBtn = document.getElementById('saveCharBtn');
@@ -395,7 +394,7 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
     let confirmDeleteState = false;
     let presetsDatabase = {};
 
-    // --- MANEJO DE NAVEGACIÓN MULTITABS (2 Tabs) ---
+    // --- MANEJO DE NAVEGACIÓN MULTITABS ---
     function switchTab(activeBtn, targetPanel) {
       document.querySelectorAll('.tab-btn').forEach(btn => {
         btn.classList.remove('bg-emerald-600', 'text-zinc-950', 'font-bold');
@@ -411,7 +410,7 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
     tabBtnChar.addEventListener('click', () => switchTab(tabBtnChar, panelChar));
     tabBtnCamp.addEventListener('click', () => switchTab(tabBtnCamp, panelCamp));
 
-    // --- CARGA DE PERSONAJES DESDE LOCALSTORAGE ---
+    // --- CARGA DE PERSONAJES DESDE LOCALSTORAGE (Fase 1 No-Code) ---
     function initializePresets() {
       const storedPresets = localStorage.getItem('agroflow_characters_db');
       if (storedPresets) {
@@ -511,7 +510,6 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
       showToast(`🗑️ Personaje ${name} eliminado`);
     });
 
-
     // --- LOGICA DE AUTOGUARDADO EN EL NAVEGADOR ---
     window.addEventListener('DOMContentLoaded', () => {
       initializePresets();
@@ -572,7 +570,6 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
       });
     });
 
-
     // --- NOTIFICACIONES Y COPIADO AL PORTAPAPELES ---
     function showToast(message) {
       toastMsg.innerText = message;
@@ -612,10 +609,24 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
       document.body.removeChild(textArea);
     }
 
+    // --- SANITIZACIÓN PARA EVITAR ARTEFACTOS DE LLAMADAS IA ---
+    // Elimina comillas, barras o punto y comas innecesarias que pueda alucinar la IA al inicio/fin
+    function cleanJsonArtifacts(str) {
+      if (!str) return "";
+      let s = String(str).trim();
+      if (s.startsWith('"') && s.endsWith('"')) {
+        s = s.substring(1, s.length - 1);
+      }
+      if (s.startsWith("'") && s.endsWith("'")) {
+        s = s.substring(1, s.length - 1);
+      }
+      s = s.replace(/^[;\\,\s"'\r\n]+/, ''); // Limpia también saltos o comillas huérfanas al inicio
+      return s.trim();
+    }
 
     // --- LLAMADA A LA API DE GEMINI CON RETRY ---
     async function fetchGeminiWithRetry(apiKey, payload, selectedModel) {
-      const modelsToTry = [selectedModel, 'gemini-2.5-flash', 'gemini-1.5-flash'];
+      const modelsToTry = [selectedModel, 'gemini-2.5-flash'];
       const uniqueModels = [...new Set(modelsToTry)];
       let lastError = null;
       const apiVersions = ['v1', 'v1beta'];
@@ -653,7 +664,6 @@ Style: Contemporary realistic cinematic style, soft indoor ambient light, realis
       }
       throw lastError || new Error("Error crítico de comunicación.");
     }
-
 
     // --- GENERACIÓN PRINCIPAL DE LA CAMPAÑA ---
     generateBtn.addEventListener('click', async () => {
@@ -749,7 +759,7 @@ Para cada una de las ${numMessages} propuestas debes proporcionar obligatoriamen
 1. "tema": El nombre del tema de este post específico de forma clara y resumida (ej: "Control de Humedad", "Siembra Directa").
 2. "titulo": Un título corto y llamativo en español sobre el tema del consejo (máximo 50 caracteres).
 3. "subtitulo": Un subtítulo explicativo de valor en español que resuma el beneficio directo del consejo (máximo 85 caracteres).
-4. "mensaje": La frase corta/consejo tradicional en the voice of this character o tutorial de máximo 4 pasos (máximo 140 caracteres).
+4. "mensaje": La frase corta/consejo tradicional en la voz folclórica característica de este personaje o formato tutorial según se solicitó (máximo 140 caracteres).
 5. "copy_facebook": El pie de foto detallado para Facebook en español (con emojis, llamado a la acción y hashtags autogenerados).
 6. "accion": Una acción física descriptiva en inglés (tercera persona) que represente al personaje realizando la actividad de forma de ilustración limpia.
 7. "entorno": El entorno o fondo de la ilustración en inglés adaptado al consejo (Ej: cinematic lighting, realistic style).
@@ -890,7 +900,9 @@ Devuelve la información estructurada en JSON con este esquema exacto:
 
     function updateHistoryCounter() {
       const historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
-      historyCountBadge.innerText = `${historyList.length} guardados`;
+      if (historyCountBadge) {
+        historyCountBadge.innerText = `${historyList.length} guardados`;
+      }
     }
 
     // --- MODO AGENTE: REGENERAR SOLO UNA TARJETA ---
@@ -978,7 +990,7 @@ Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregid
         const chosenPhotoStyle = photoStyleSelector.value;
         renderCampaignCards(currentCampaignData.ideas, characterName, characterDesc, chosenPhotoStyle);
 
-        showToast("🤖 Fila regenerada con éxito por el Modo Agente.");
+        showToast("🤖 Fila generada con éxito por el Modo Agente.");
       } catch (err) {
         console.error(err);
         showToast("❌ Error al usar Modo Agente: " + err.message);
@@ -1024,7 +1036,7 @@ Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregid
         
         card.innerHTML = `
           <!-- Columna de Textos y Copys -->
-          <div class="flex flex-col justify-between gap-4">
+          <div class="flex flex-col justify-between gap-4 font-sans">
             <div class="flex flex-col gap-4">
               <div class="flex items-center flex-wrap gap-2">
                 <span class="bg-emerald-500/10 text-emerald-400 text-xs font-bold px-2.5 py-0.5 rounded-full border border-emerald-500/10">Propuesta ${String(idx + 1).padStart(2, '0')}</span>
@@ -1094,6 +1106,7 @@ Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregid
             <div class="flex flex-col gap-3 mt-4 border-t pt-4 border-zinc-900 text-zinc-100">
               <span class="text-[10px] uppercase font-bold text-zinc-400 block tracking-wider font-bold">Copiar Prompt</span>
               
+              <!-- Único Botón de Copiado Unificado -->
               <button class="copy-prompt-btn w-full bg-emerald-600 hover:bg-emerald-500 text-zinc-950 text-xs font-extrabold py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition shadow-md focus:outline-none font-sans">
                 <span>🎨 Copiar Prompt para Google Flow</span>
               </button>
@@ -1177,7 +1190,7 @@ Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregid
           row.titulo || "",
           row.subtitulo || "",
           row.mensaje || "",
-          row.copy_facebook || "",
+          row.copy_facebook || "", // copy_facebook contiene el copy completo formateado con footers y hashtags unidos por \n
           promptUnificado
         ]);
       });
@@ -1220,7 +1233,7 @@ Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregid
       downloadCSV(csvRows, "Historial_Estructurado_AgroFlow");
     });
 
-    // Limpieza de historial
+    // Limpieza de historial segura sin recrear el DOM
     clearHistoryBtn.addEventListener('click', () => {
       const historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
       if (historyList.length === 0) {
@@ -1232,7 +1245,7 @@ Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregid
         confirmDeleteState = true;
         clearHistoryBtn.classList.remove('bg-red-950/30', 'text-red-400', 'border-red-900/50');
         clearHistoryBtn.classList.add('bg-red-700', 'text-zinc-950', 'border-red-800');
-        clearHistoryBtn.innerHTML = `<span>⚠️</span> <span class="font-extrabold">¿Seguro de vaciar?</span>`;
+        historyCountBadge.innerText = "¿Seguro de vaciar?";
         
         setTimeout(() => {
           cancelarBotonBorrado();
@@ -1249,18 +1262,22 @@ Devuelve obligatoriamente un JSON estricto únicamente con la propuesta corregid
       confirmDeleteState = false;
       clearHistoryBtn.classList.add('bg-red-950/30', 'text-red-400', 'border-red-900/50');
       clearHistoryBtn.classList.remove('bg-red-700', 'text-zinc-950', 'border-red-800');
-      const historyList = JSON.parse(localStorage.getItem('agroflow_campaign_history') || '[]');
-      clearHistoryBtn.innerHTML = `<span>🗑️</span> <span id="historyCountBadge">${historyList.length} guardados</span>`;
+      updateHistoryCounter();
     }
 
+    // --- FUNCIÓN DE DESCARGA CSV TOTALMENTE PROTEGIDA CONTRA SALTOS DE LINEA (BULLETPROOF EXPORT) ---
+    // Envolvemos de forma absoluta todas las celdas en comillas dobles y removemos los retornos de carro \r
     function downloadCSV(rowsArray, filenamePrefix) {
       const csvContent = "\ufeff" + rowsArray.map(row => 
         row.map(value => {
-          let escaped = String(value).replace(/"/g, '""');
-          if (escaped.includes('|') || escaped.includes('\n') || escaped.includes('"')) {
-            escaped = `"${escaped}"`;
-          }
-          return escaped;
+          // 1. Reemplazamos de forma estricta los retornos de carro de Windows \r por vacíos, manteniendo solo saltos de línea \n estándar
+          let cleanValue = String(value).replace(/\r/g, "");
+          // 2. Removemos cualquier comilla, punto y coma o barra invertida alucinada al inicio/final del texto por la IA
+          cleanValue = cleanJsonArtifacts(cleanValue);
+          // 3. Reemplazamos comillas dobles internas por comillas dobles dobles (" -> "") tal como dicta la norma RFC 4180
+          let escaped = cleanValue.replace(/"/g, '""');
+          // 4. Envolvemos ABSOLUTAMENTE todas las celdas en comillas dobles. Esto blinda los saltos de línea para Notion y Excel
+          return `"${escaped}"`;
         }).join("|")
       ).join("\r\n");
 
